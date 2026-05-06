@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>MathTime Tracker</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f0f8ff;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    #timer {
+      font-size: 50px;
+      margin: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .start { background: #2ecc71; color: white; }
+    .pause { background: #f1c40f; }
+    .reset { background: #e74c3c; color: white; }
+    .log {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📚 MathTime Tracker</h1>
+  <h3>Jom fokus belajar Matematik!</h3>
+
+  <div id="timer">00:00</div>
+
+  <button class="start" onclick="startTimer()">Mula</button>
+  <button class="pause" onclick="pauseTimer()">Pause</button>
+  <button class="reset" onclick="resetTimer()">Reset</button>
+
+  <div class="log">
+    <h3>📊 Rekod Belajar</h3>
+    <ul id="recordList"></ul>
+  </div>
+
+<script>
+let seconds = 0;
+let timer;
+let running = false;
+
+function updateDisplay() {
+  let mins = Math.floor(seconds / 60);
+  let secs = seconds % 60;
+  document.getElementById("timer").innerText =
+    (mins < 10 ? "0" : "") + mins + ":" +
+    (secs < 10 ? "0" : "") + secs;
+}
+
+function startTimer() {
+  if (!running) {
+    running = true;
+    timer = setInterval(() => {
+      seconds++;
+      updateDisplay();
+    }, 1000);
+  }
+}
+
+function pauseTimer() {
+  clearInterval(timer);
+  running = false;
+}
+
+function resetTimer() {
+  clearInterval(timer);
+  running = false;
+
+  if (seconds > 0) {
+    saveRecord(seconds);
+  }
+
+  seconds = 0;
+  updateDisplay();
+}
+
+function saveRecord(sec) {
+  let mins = Math.floor(sec / 60);
+  let text = mins + " minit belajar";
+
+  let li = document.createElement("li");
+  li.innerText = new Date().toLocaleTimeString() + " - " + text;
+
+  document.getElementById("recordList").appendChild(li);
+}
+
+updateDisplay();
+</script>
+
+</body>
+</html>
